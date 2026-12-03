@@ -71,6 +71,7 @@ object Messages {
     const val UNAUTHORIZED_ACCESS = "Autenticação necessária ou inválida"
     const val AUTHORIZATION = "Authorization"
     const val INVALID_LOGIN_PARAMS = "Informe apenas e-mail ou login"
+    const val INVALID_REFRESH_TOKEN = "Invalid or expired refresh token"
 
     // Tokens e dados auxiliares de testes
     const val VALID_TOKEN = "valid-token"

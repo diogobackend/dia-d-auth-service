@@ -1,8 +1,8 @@
 package com.diadsimulation.auth.app.configuration
 
-import com.diadsimulation.auth.app.adapter.input.web.exception.JwtAccessDeniedHandler
-import com.diadsimulation.auth.app.adapter.input.web.exception.JwtAuthenticationEntryPoint
-import com.diadsimulation.auth.app.adapter.input.web.security.JwtAuthenticationFilter
+import com.diadsimulation.auth.app.adapter.input.rest.exception.JwtAccessDeniedHandler
+import com.diadsimulation.auth.app.adapter.input.rest.exception.JwtAuthenticationEntryPoint
+import com.diadsimulation.auth.app.adapter.input.rest.security.JwtAuthenticationFilter
 import com.diadsimulation.auth.core.domain.enums.UserRole.CANDIDATE
 import com.diadsimulation.auth.core.domain.enums.UserRole.PLATFORM_ADMIN
 import com.diadsimulation.auth.core.domain.enums.UserRole.SCHOOL_ADMIN
@@ -45,7 +45,7 @@ class SecurityConfiguration(
                         "/v3/api-docs/**",
                         "/actuator/health",
                     ).permitAll()
-                    .requestMatchers(POST, "/login", "/users")
+                    .requestMatchers(POST, "/login", "/refresh", "/users")
                     .permitAll()
                     .requestMatchers(PATCH, "/users/*/access")
                     .hasRole(PLATFORM_ADMIN.name)
