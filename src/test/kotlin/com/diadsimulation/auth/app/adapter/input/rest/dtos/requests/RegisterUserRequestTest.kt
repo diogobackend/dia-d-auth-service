@@ -76,9 +76,7 @@ class RegisterUserRequestTest {
 
     @ParameterizedTest
     @MethodSource(VALID_REQUESTS_SOURCE)
-    fun `should accept valid request`(
-        request: RegisterUserRequest,
-    ) {
+    fun `should accept valid request`(request: RegisterUserRequest) {
         assertValidRequest(request)
     }
 
@@ -110,7 +108,7 @@ class RegisterUserRequestTest {
         assertTrue(
             violations.any {
                 it.propertyPath.toString() == field &&
-                        it.message == message
+                    it.message == message
             },
         )
     }

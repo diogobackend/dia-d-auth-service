@@ -62,9 +62,7 @@ class UpdateUserAccessRequestTest {
 
     @ParameterizedTest
     @MethodSource(VALID_REQUESTS_SOURCE)
-    fun `should accept request with role and status`(
-        request: UpdateUserAccessRequest,
-    ) {
+    fun `should accept request with role and status`(request: UpdateUserAccessRequest) {
         assertValidRequest(request)
     }
 

@@ -45,18 +45,14 @@ class LoginRequestTest {
 
     @ParameterizedTest
     @MethodSource(VALID_REQUESTS_SOURCE)
-    fun `should accept request with exactly one valid identifier`(
-        request: LoginRequest,
-    ) {
+    fun `should accept request with exactly one valid identifier`(request: LoginRequest) {
         assertTrue(request.isValid)
         assertTrue(validator.validate(request).isEmpty())
     }
 
     @ParameterizedTest
     @MethodSource(INVALID_REQUESTS_SOURCE)
-    fun `should reject request without valid identifiers`(
-        request: LoginRequest,
-    ) {
+    fun `should reject request without valid identifiers`(request: LoginRequest) {
         assertInvalidLoginParams(request)
     }
 
@@ -74,9 +70,7 @@ class LoginRequestTest {
 
     @ParameterizedTest
     @MethodSource(INVALID_EMAIL_REQUESTS_SOURCE)
-    fun `should reject request with invalid email`(
-        request: LoginRequest,
-    ) {
+    fun `should reject request with invalid email`(request: LoginRequest) {
         assertTrue(request.isValid)
 
         assertViolation(
@@ -88,9 +82,7 @@ class LoginRequestTest {
 
     @ParameterizedTest
     @MethodSource(INVALID_PASSWORD_REQUESTS_SOURCE)
-    fun `should reject request with blank password`(
-        request: LoginRequest,
-    ) {
+    fun `should reject request with blank password`(request: LoginRequest) {
         assertTrue(request.isValid)
 
         assertViolation(
@@ -125,7 +117,7 @@ class LoginRequestTest {
         assertTrue(
             violations.any {
                 it.propertyPath.toString() == VALID_FIELD &&
-                        it.message == INVALID_LOGIN_PARAMS
+                    it.message == INVALID_LOGIN_PARAMS
             },
         )
     }

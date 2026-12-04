@@ -52,25 +52,19 @@ class FindUserRequestTest {
 
     @ParameterizedTest
     @MethodSource(VALID_REQUESTS_SOURCE)
-    fun `should accept request with exactly one valid field`(
-        request: FindUserRequest,
-    ) {
+    fun `should accept request with exactly one valid field`(request: FindUserRequest) {
         assertValidRequest(request)
     }
 
     @ParameterizedTest
     @MethodSource(INVALID_REQUESTS_SOURCE)
-    fun `should reject request without valid fields`(
-        request: FindUserRequest,
-    ) {
+    fun `should reject request without valid fields`(request: FindUserRequest) {
         assertInvalidRequest(request)
     }
 
     @ParameterizedTest
     @MethodSource(MULTIPLE_FIELDS_REQUESTS_SOURCE)
-    fun `should reject request with multiple valid fields`(
-        request: FindUserRequest,
-    ) {
+    fun `should reject request with multiple valid fields`(request: FindUserRequest) {
         assertInvalidRequest(request)
     }
 

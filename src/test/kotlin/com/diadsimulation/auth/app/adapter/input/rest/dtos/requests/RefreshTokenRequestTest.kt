@@ -15,9 +15,10 @@ import org.junit.jupiter.params.provider.MethodSource
 class RefreshTokenRequestTest {
     @Test
     fun `should create request with valid refresh token`() {
-        val request = buildRefreshTokenRequest(
-            refreshToken = REFRESH_TOKEN,
-        )
+        val request =
+            buildRefreshTokenRequest(
+                refreshToken = REFRESH_TOKEN,
+            )
 
         assertEquals(REFRESH_TOKEN, request.refreshToken)
         assertTrue(validator.validate(request).isEmpty())
@@ -25,9 +26,7 @@ class RefreshTokenRequestTest {
 
     @ParameterizedTest
     @MethodSource(INVALID_REQUESTS_SOURCE)
-    fun `should reject request with invalid refresh token`(
-        request: RefreshTokenRequest,
-    ) {
+    fun `should reject request with invalid refresh token`(request: RefreshTokenRequest) {
         assertInvalidRequest(request)
     }
 

@@ -64,17 +64,13 @@ class UpdateUserRequestTest {
 
     @ParameterizedTest
     @MethodSource(VALID_REQUESTS_SOURCE)
-    fun `should accept request with at least one valid field`(
-        request: UpdateUserRequest,
-    ) {
+    fun `should accept request with at least one valid field`(request: UpdateUserRequest) {
         assertValidRequest(request)
     }
 
     @ParameterizedTest
     @MethodSource(INVALID_REQUESTS_SOURCE)
-    fun `should reject request without valid fields`(
-        request: UpdateUserRequest,
-    ) {
+    fun `should reject request without valid fields`(request: UpdateUserRequest) {
         assertInvalidRequest(request)
     }
 
