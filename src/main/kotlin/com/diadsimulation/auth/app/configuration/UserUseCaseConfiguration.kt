@@ -5,6 +5,7 @@ import com.diadsimulation.auth.core.port.input.AuthenticateUserInputPort
 import com.diadsimulation.auth.core.port.input.DeleteUserInputPort
 import com.diadsimulation.auth.core.port.input.FindUserInputPort
 import com.diadsimulation.auth.core.port.input.ListUsersInputPort
+import com.diadsimulation.auth.core.port.input.LogoutInputPort
 import com.diadsimulation.auth.core.port.input.RefreshTokenInputPort
 import com.diadsimulation.auth.core.port.input.RegisterUserInputPort
 import com.diadsimulation.auth.core.port.input.UpdateUserAccessInputPort
@@ -18,6 +19,7 @@ import com.diadsimulation.auth.core.usecase.AuthenticateUserUseCaseImplementatio
 import com.diadsimulation.auth.core.usecase.DeleteUserUseCaseImplementation
 import com.diadsimulation.auth.core.usecase.FindUserUseCaseImplementation
 import com.diadsimulation.auth.core.usecase.ListUsersUseCaseImplementation
+import com.diadsimulation.auth.core.usecase.LogoutUseCaseImplementation
 import com.diadsimulation.auth.core.usecase.RefreshTokenUseCaseImplementation
 import com.diadsimulation.auth.core.usecase.RegisterUserUseCaseImplementation
 import com.diadsimulation.auth.core.usecase.UpdateUserAccessUseCaseImplementation
@@ -104,4 +106,14 @@ class UserUseCaseConfiguration {
                 )
         }
     }
+
+    @Bean
+    fun logoutInputPort(
+        refreshTokenRepositoryOutputPort: RefreshTokenRepositoryOutputPort,
+        refreshTokenGeneratorOutputPort: RefreshTokenGeneratorOutputPort,
+    ): LogoutInputPort =
+        LogoutUseCaseImplementation(
+            refreshTokenRepositoryOutputPort = refreshTokenRepositoryOutputPort,
+            refreshTokenGeneratorOutputPort = refreshTokenGeneratorOutputPort,
+        )
 }

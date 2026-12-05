@@ -31,6 +31,7 @@ class SecurityConfiguration(
         http
             .cors { }
             .csrf { it.disable() }
+            .logout { it.disable() }
             .sessionManagement {
                 it.sessionCreationPolicy(STATELESS)
             }.exceptionHandling {
@@ -45,8 +46,13 @@ class SecurityConfiguration(
                         "/v3/api-docs/**",
                         "/actuator/health",
                     ).permitAll()
-                    .requestMatchers(POST, "/login", "/refresh", "/users")
-                    .permitAll()
+                    .requestMatchers(
+                        POST,
+                        "/login",
+                        "/refresh",
+                        "/logout",
+                        "/users",
+                    ).permitAll()
                     .requestMatchers(PATCH, "/users/*/access")
                     .hasRole(PLATFORM_ADMIN.name)
                     .requestMatchers(GET, "/users/id")

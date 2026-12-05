@@ -1,4 +1,5 @@
 import com.diadsimulation.auth.app.adapter.input.rest.dtos.requests.LoginRequest
+import com.diadsimulation.auth.app.adapter.input.rest.dtos.requests.LogoutRequest
 import com.diadsimulation.auth.app.adapter.input.rest.dtos.requests.RefreshTokenRequest
 import com.diadsimulation.auth.app.adapter.input.rest.dtos.responses.LoginResponse
 import com.diadsimulation.auth.app.adapter.input.rest.exception.ApiErrorResponse
@@ -145,4 +146,16 @@ interface AuthApi {
     fun refresh(
         @Valid @RequestBody request: RefreshTokenRequest,
     ): ResponseEntity<LoginResponse>
+
+    @Operation(summary = "Logout user")
+    @ApiResponses(
+        value = [
+            ApiResponse(responseCode = "204", description = "Logout successful"),
+            ApiResponse(responseCode = "400", description = "Invalid request data"),
+            ApiResponse(responseCode = "500", description = "Internal server error"),
+        ],
+    )
+    fun logout(
+        @Valid @RequestBody request: LogoutRequest,
+    ): ResponseEntity<Void>
 }

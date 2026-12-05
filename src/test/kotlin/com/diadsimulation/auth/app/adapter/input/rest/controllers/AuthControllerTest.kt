@@ -2,18 +2,23 @@ package com.diadsimulation.auth.app.adapter.input.rest.controllers
 
 import com.diadsimulation.auth.builders.buildAuthenticationTokens
 import com.diadsimulation.auth.builders.buildLoginRequest
+import com.diadsimulation.auth.builders.buildLogoutRequest
 import com.diadsimulation.auth.builders.buildRefreshTokenRequest
 import com.diadsimulation.auth.core.port.input.AuthenticateUserInputPort
+import com.diadsimulation.auth.core.port.input.LogoutInputPort
 import com.diadsimulation.auth.core.port.input.RefreshTokenInputPort
 import io.mockk.every
 import io.mockk.impl.annotations.InjectMockKs
 import io.mockk.impl.annotations.MockK
 import io.mockk.junit5.MockKExtension
+import io.mockk.justRun
 import io.mockk.verify
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
+import org.springframework.http.HttpStatus.NO_CONTENT
 import org.springframework.http.HttpStatus.OK
 import org.springframework.security.authentication.BadCredentialsException
 
@@ -24,6 +29,9 @@ class AuthControllerTest {
 
     @MockK
     private lateinit var refreshTokenInputPort: RefreshTokenInputPort
+
+    @MockK
+    private lateinit var logoutInputPort: LogoutInputPort
 
     @InjectMockKs
     private lateinit var controller: AuthController
@@ -213,6 +221,24 @@ class AuthControllerTest {
 
         verify(exactly = 1) {
             refreshTokenInputPort.execute(request.refreshToken)
+        }
+    }
+
+    @Test
+    fun `should logout successfully`() {
+        val request = buildLogoutRequest(refreshToken = REFRESH_TOKEN)
+
+        justRun {
+            logoutInputPort.execute(request.refreshToken)
+        }
+
+        val response = controller.logout(request)
+
+        assertEquals(NO_CONTENT, response.statusCode)
+        assertNull(response.body)
+
+        verify(exactly = 1) {
+            logoutInputPort.execute(request.refreshToken)
         }
     }
 
