@@ -35,6 +35,11 @@ java {
 }
 
 repositories {
+    mavenLocal {
+        content {
+            includeModule("com.diadsimulation", "diad-observability-starter")
+        }
+    }
     mavenCentral()
 }
 
@@ -50,6 +55,7 @@ dependencies {
     implementation("tools.jackson.module:jackson-module-kotlin")
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.2")
     implementation("io.jsonwebtoken:jjwt-api:0.12.6")
+    implementation("com.diadsimulation:diad-observability-starter:0.0.1-SNAPSHOT")
     runtimeOnly("io.jsonwebtoken:jjwt-impl:0.12.6")
     runtimeOnly("io.jsonwebtoken:jjwt-jackson:0.12.6")
     runtimeOnly("org.postgresql:postgresql")
