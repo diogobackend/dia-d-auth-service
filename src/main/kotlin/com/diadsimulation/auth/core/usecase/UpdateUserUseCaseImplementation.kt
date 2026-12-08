@@ -19,12 +19,14 @@ import com.diadsimulation.auth.core.domain.valueobject.Rg
 import com.diadsimulation.auth.core.port.input.UpdateUserInputPort
 import com.diadsimulation.auth.core.port.output.PasswordEncoderOutputPort
 import com.diadsimulation.auth.core.port.output.UserRepositoryOutputPort
+import com.diadsimulation.observability.annotation.LogExecution
 import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.util.NoSuchElementException
 import java.util.UUID
 
-class UpdateUserUseCaseImplementation(
+@LogExecution
+open class UpdateUserUseCaseImplementation(
     private val userRepositoryOutputPort: UserRepositoryOutputPort,
     private val passwordEncoderOutputPort: PasswordEncoderOutputPort,
 ) : UpdateUserInputPort {

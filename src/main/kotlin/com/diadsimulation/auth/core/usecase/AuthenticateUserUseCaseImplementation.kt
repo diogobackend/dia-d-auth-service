@@ -10,11 +10,13 @@ import com.diadsimulation.auth.core.port.output.RefreshTokenGeneratorOutputPort
 import com.diadsimulation.auth.core.port.output.RefreshTokenRepositoryOutputPort
 import com.diadsimulation.auth.core.port.output.TokenGeneratorOutputPort
 import com.diadsimulation.auth.core.port.output.UserRepositoryOutputPort
+import com.diadsimulation.observability.annotation.LogExecution
 import org.springframework.security.authentication.BadCredentialsException
 import java.time.OffsetDateTime
 import java.util.UUID
 
-class AuthenticateUserUseCaseImplementation(
+@LogExecution
+open class AuthenticateUserUseCaseImplementation(
     private val userRepositoryOutputPort: UserRepositoryOutputPort,
     private val passwordEncoderOutputPort: PasswordEncoderOutputPort,
     private val tokenGeneratorOutputPort: TokenGeneratorOutputPort,

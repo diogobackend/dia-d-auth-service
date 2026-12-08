@@ -6,11 +6,13 @@ import com.diadsimulation.auth.core.domain.enums.UserStatus
 import com.diadsimulation.auth.core.domain.model.User
 import com.diadsimulation.auth.core.port.input.UpdateUserAccessInputPort
 import com.diadsimulation.auth.core.port.output.UserRepositoryOutputPort
+import com.diadsimulation.observability.annotation.LogExecution
 import java.time.OffsetDateTime
 import java.util.NoSuchElementException
 import java.util.UUID
 
-class UpdateUserAccessUseCaseImplementation(
+@LogExecution
+open class UpdateUserAccessUseCaseImplementation(
     private val userRepositoryOutputPort: UserRepositoryOutputPort,
 ) : UpdateUserAccessInputPort {
     override fun execute(

@@ -8,6 +8,7 @@ import com.diadsimulation.auth.app.adapter.input.rest.dtos.responses.LoginRespon
 import com.diadsimulation.auth.core.port.input.AuthenticateUserInputPort
 import com.diadsimulation.auth.core.port.input.LogoutInputPort
 import com.diadsimulation.auth.core.port.input.RefreshTokenInputPort
+import com.diadsimulation.observability.annotation.LogExecution
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RestController
@@ -18,6 +19,7 @@ class AuthController(
     private val refreshTokenInputPort: RefreshTokenInputPort,
     private val logoutInputPort: LogoutInputPort,
 ) : AuthApi {
+    @LogExecution
     @PostMapping("/login")
     override fun login(request: LoginRequest): ResponseEntity<LoginResponse> {
         val tokens =
@@ -35,6 +37,7 @@ class AuthController(
         )
     }
 
+    @LogExecution
     @PostMapping("/refresh")
     override fun refresh(request: RefreshTokenRequest): ResponseEntity<LoginResponse> {
         val tokens = refreshTokenInputPort.execute(request.refreshToken)
@@ -47,6 +50,7 @@ class AuthController(
         )
     }
 
+    @LogExecution
     @PostMapping("/logout")
     override fun logout(request: LogoutRequest): ResponseEntity<Void> {
         logoutInputPort.execute(request.refreshToken)

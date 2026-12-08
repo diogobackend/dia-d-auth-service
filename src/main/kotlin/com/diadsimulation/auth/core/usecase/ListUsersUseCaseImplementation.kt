@@ -7,8 +7,10 @@ import com.diadsimulation.auth.core.domain.model.User
 import com.diadsimulation.auth.core.domain.model.UserSearchCriteria
 import com.diadsimulation.auth.core.port.input.ListUsersInputPort
 import com.diadsimulation.auth.core.port.output.UserRepositoryOutputPort
+import com.diadsimulation.observability.annotation.LogExecution
 
-class ListUsersUseCaseImplementation(
+@LogExecution
+open class ListUsersUseCaseImplementation(
     private val userRepositoryOutputPort: UserRepositoryOutputPort,
 ) : ListUsersInputPort {
     override fun execute(criteria: UserSearchCriteria): PagedResult<User> {

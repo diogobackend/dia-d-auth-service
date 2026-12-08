@@ -26,6 +26,7 @@ import com.diadsimulation.auth.core.port.input.ListUsersInputPort
 import com.diadsimulation.auth.core.port.input.RegisterUserInputPort
 import com.diadsimulation.auth.core.port.input.UpdateUserAccessInputPort
 import com.diadsimulation.auth.core.port.input.UpdateUserInputPort
+import com.diadsimulation.observability.annotation.LogExecution
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus.CREATED
 import org.springframework.http.HttpStatus.NO_CONTENT
@@ -52,6 +53,7 @@ class UserController(
     private val updateUserAccessInputPort: UpdateUserAccessInputPort,
     private val userAccessAuthorization: UserAccessAuthorization,
 ) : UserApi {
+    @LogExecution
     @PostMapping
     override fun register(request: RegisterUserRequest): ResponseEntity<RegisterUserResponse> {
         val user = RegisterUserMapper.toDomain(request)
@@ -62,6 +64,7 @@ class UserController(
             .body(RegisterUserMapper.toResponse(registeredUser))
     }
 
+    @LogExecution
     @GetMapping
     override fun listUsers(request: ListUsersRequest): ResponseEntity<PagedResponse<ListUsersResponse>> {
         val (allowedRole, allowedUserId) = userAccessAuthorization.getListAccess()
@@ -108,6 +111,7 @@ class UserController(
         )
     }
 
+    @LogExecution
     @GetMapping("/id")
     override fun findUser(request: FindUserRequest): ResponseEntity<FindUserResponse> {
         val user =
@@ -124,6 +128,7 @@ class UserController(
         )
     }
 
+    @LogExecution
     @PatchMapping("/{userId}")
     override fun updateUser(
         @PathVariable userId: UUID,
@@ -147,6 +152,7 @@ class UserController(
         return ResponseEntity.ok(UpdateUserMapper.toResponse(user))
     }
 
+    @LogExecution
     @DeleteMapping("/{userId}")
     @ResponseStatus(NO_CONTENT)
     override fun deleteUser(
@@ -156,6 +162,7 @@ class UserController(
         deleteUserInputPort.execute(userId)
     }
 
+    @LogExecution
     @PatchMapping("/{userId}/access")
     override fun updateUserAccess(
         userId: UUID,

@@ -7,8 +7,10 @@ import com.diadsimulation.auth.core.domain.model.User
 import com.diadsimulation.auth.core.port.input.RegisterUserInputPort
 import com.diadsimulation.auth.core.port.output.PasswordEncoderOutputPort
 import com.diadsimulation.auth.core.port.output.UserRepositoryOutputPort
+import com.diadsimulation.observability.annotation.LogExecution
 
-class RegisterUserUseCaseImplementation(
+@LogExecution
+open class RegisterUserUseCaseImplementation(
     private val userRepositoryOutputPort: UserRepositoryOutputPort,
     private val passwordEncoderOutputPort: PasswordEncoderOutputPort,
 ) : RegisterUserInputPort {
